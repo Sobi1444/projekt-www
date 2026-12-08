@@ -1,0 +1,48 @@
+/* Spójna paleta kolorów */
+:root { --ciemny: #3b241a; --akcent: #8a4b24; --jasny: #f6efe6; --bialy: #ffffff; }
+
+html { scroll-behavior: smooth; }
+
+/* Dziedziczenie: dzieci body przejmują czcionkę i kolor */
+body { font-family: Verdana, sans-serif; color: var(--ciemny); background: var(--jasny); line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, serif; }
+h1 { font-size: 2.8rem; font-weight: 700; }
+
+/* Flexbox */
+nav { display: flex; justify-content: center; gap: 2rem; padding: 1rem; background: var(--ciemny); }
+nav a { color: var(--bialy); text-decoration: none; transition: color .3s; }
+nav a:hover, nav a:focus-visible { color: #f0b98d; text-decoration: underline; }
+
+section { max-width: 960px; margin: 0 auto; padding: 3rem 1rem; }
+section > h2 { text-align: center; margin-bottom: 2rem; }
+/* Pseudoelement */
+section > h2::after { content: ""; display: block; width: 60px; height: 4px; margin: .5rem auto 0; background: var(--akcent); }
+
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.hero img { width: 40%; max-width: 100%; }
+
+/* Grid */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.card-item { background: var(--bialy); padding: 1.5rem; border-radius: 8px; transition: transform .3s; }
+.card-item:hover { transform: translateY(-6px); }
+.card-item p.price { color: var(--akcent); font-weight: bold; margin-bottom: 0; }
+
+form { max-width: 500px; margin: 0 auto; }
+.btn-coffee, .btn-coffee:hover, .btn-coffee:active { background: var(--akcent); color: var(--bialy); }
+.btn-coffee:hover { background: var(--ciemny); }
+footer { text-align: center; font-size: .85rem; font-style: italic; padding: 1rem; }
+
+/* Dostępność: link widoczny po naciśnięciu Tab */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bialy); padding: .5rem; z-index: 10; }
+
+/* Responsywność */
+@media (max-width: 700px) {
+  .hero { flex-direction: column; text-align: center; }
+  .hero img { width: 70%; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
